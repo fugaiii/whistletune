@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1
+
+- When you pause, the card stands still at your position. Before, Discord kept counting.
+- The pause icon is now a dark shade of the album cover's own colour.
+- If the position isn't known (live radio, or sometimes without the extension), the card disappears when you pause.
+
+To get the new pause icon colours, update the browser extension too.
+
 ## 0.1.0
 
 The first version.

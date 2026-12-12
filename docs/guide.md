@@ -29,6 +29,10 @@ Nobody sees the buttons on their own profile. Your friends do.
 
 Without the extension, the browser reports a wrong position for Apple Music, so Whistletune counts from the moment the song changed. If it didn't see the song start, it shows no bar. Install the extension for the exact position.
 
+## The bar is full when I pause
+
+Discord has no "paused" state, and it can't show a bar that stopped halfway. So the card says that the listening ended where you paused: both numbers show your position, and the bar is full. Point at the pause icon to see the length of the song too. To hide the card when you pause, set [`clear_paused_after = 0`](options.md).
+
 ## The cover is a whistle
 
 It didn't find the cover of exactly this release. It would rather show a whistle than the cover of another album. Songs you uploaded yourself often have no public cover.
