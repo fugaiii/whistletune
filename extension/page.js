@@ -23,19 +23,56 @@
     return typeof url === "string" ? url.replace("{w}", "1024").replace("{h}", "1024").replace("{c}", "bb").replace("{f}", "jpg") : null;
   }
 
+  // The cover's average colour, for the pause icon. Uses a tiny copy from the same Apple server as the cover itself.
+  // Colourful parts count more than black, white and grey ones; otherwise nearly every cover would be grey.
+  const colors = new Map();
+
+  async function average(url) {
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.src = url.replace(/\/1024x1024(\w*)\./, "/32x32$1.");
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 32;
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0, 32, 32);
+    const { data } = context.getImageData(0, 0, 32, 32);
+    const sum = [0, 0, 0];
+    let all = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const pixel = data.slice(i, i + 3);
+      const weight = 0.02 + (Math.max(...pixel) - Math.min(...pixel)) / 255;
+      all += weight;
+      pixel.forEach((value, c) => (sum[c] += weight * value ** 2)); // squared: closer to how eyes mix light
+    }
+    return sum.map((total) => Math.round(Math.sqrt(total / all)).toString(16).padStart(2, "0")).join("");
+  }
+
+  function color(url, fallback = null) {
+    if (!url) return null;
+    if (!colors.has(url)) {
+      if (colors.size > 50) colors.clear();
+      colors.set(url, fallback);
+      average(url).then((value) => colors.set(url, value), () => {}); // can't be read: keep Apple's own background colour
+    }
+    return colors.get(url);
+  }
+
   function fromPlayer(kit) {
     const item = kit.nowPlayingItem;
     const about = item?.attributes;
     const on = PLAYING.has(kit.playbackState);
     if (!about?.name || !(on || kit.playbackState === PAUSED)) return { state: "stopped" };
     const live = about.isLive === true;
+    const art = picture(about.artwork);
     return {
       state: on ? "playing" : "paused",
       title: about.name,
       artist: about.artistName ?? null,
       album: about.albumName ?? null,
       released: about.releaseDate ?? null,
-      art: picture(about.artwork),
+      art,
+      color: color(art, about.artwork?.bgColor ?? null),
       url: about.url ?? null,
       position: live ? null : number(kit.currentPlaybackTime),
       duration: live ? null : number(kit.currentPlaybackDuration) || number(about.durationInMillis / 1000),
@@ -49,13 +86,15 @@
     const sound = [...document.querySelectorAll("audio")].find((audio) => audio.currentSrc && audio.readyState > 0);
     if (!about?.title || !sound || sound.ended) return { state: "stopped" };
     const live = sound.duration === Infinity;
+    const art = about.artwork?.[0]?.src?.replace(/\/\d+x\d+bb\./, "/1024x1024bb.") ?? null;
     return {
       state: sound.paused ? "paused" : "playing",
       title: about.title,
       artist: about.artist || null,
       album: about.album || null,
       released: null,
-      art: about.artwork?.[0]?.src?.replace(/\/\d+x\d+bb\./, "/1024x1024bb.") ?? null,
+      art,
+      color: color(art),
       url: null,
       position: live ? null : number(sound.currentTime),
       duration: live ? null : number(sound.duration),

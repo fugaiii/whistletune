@@ -8,7 +8,7 @@ Whistletune runs on your own computer. Its makers have no server and receive not
 
 | What | Why | Where it goes |
 |---|---|---|
-| The song playing on music.apple.com: title, artist, album, year, cover address, link, length, position, playing or paused | To show it on your Discord profile | From the browser extension to the Whistletune program on the same computer, and from there to your Discord app. **Discord shows it to everyone who can see your activity.** |
+| The song playing on music.apple.com: title, artist, album, year, cover address and average colour, link, length, position, playing or paused | To show it on your Discord profile | From the browser extension to the Whistletune program on the same computer, and from there to your Discord app. **Discord shows it to everyone who can see your activity.** |
 | The same song details from your browser's media information | Only when the extension isn't installed | Stays on your computer until it goes to your Discord app |
 | Title, artist or album number, and the country in the page's address | Only without the extension: to find the cover, year and length | To Apple's public song search (itunes.apple.com). Turn it off with `lookup = false` |
 | Your Discord Application ID | Discord needs it to know which application is talking | Saved in your settings file, which only you can read. Sent only to your Discord app |

@@ -6,6 +6,8 @@ https://docs.discord.com/developers/events/gateway-events#activity-object
 
 import re
 
+from .colors import pause_shade
+
 # The card's title: "Listening to Whistletune for Apple Music". Our own name has to come first. "Apple Music" alone
 # would mean pretending to be Apple's app; Apple allows its name after words like "for" (see docs/rules.md).
 NAME = "Whistletune for Apple Music"
@@ -59,7 +61,8 @@ def build(state, *, show_album=True, show_year=True, button=True):
             start = state.at - state.position
             activity["timestamps"] = {"start": round(start * 1000), "end": round((start + track.duration) * 1000)}
     else:
-        assets["small_image"] = PAUSED
+        activity["timestamps"] = {}  # without this field, Discord counts the time since the card appeared
+        assets["small_image"] = f"{PICTURES}pause/{pause_shade(track.color)}.png" if track.color else PAUSED
         paused = "Paused"
         if state.position is not None and track.duration:
             paused += f" at {clock(state.position)} / {clock(track.duration)}"
@@ -80,6 +83,8 @@ def same(a, b, tolerance=2.0):
         return a is b
     times_a, times_b = a.get("timestamps"), b.get("timestamps")
     if (times_a is None) != (times_b is None):
+        return False
+    if times_a is not None and times_a.keys() != times_b.keys():
         return False
     if times_a and any(abs(times_a[k] - times_b[k]) > tolerance * 1000 for k in ("start", "end")):
         return False

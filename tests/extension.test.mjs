@@ -10,11 +10,11 @@ const manifest = (name) => JSON.parse(read(`manifest.${name}.json`));
 const SULFUR = {
   attributes: {
     name: "Sulfur", artistName: "Slipknot", albumName: "All Hope Is Gone", releaseDate: "2008-07-07", durationInMillis: 277800,
-    url: "https://music.apple.com/us/album/sulfur/1524813205?i=1524813577", artwork: { url: "https://is1-ssl.mzstatic.com/a/{w}x{h}bb.jpg" },
+    url: "https://music.apple.com/us/album/sulfur/1524813205?i=1524813577", artwork: { url: "https://is1-ssl.mzstatic.com/a/{w}x{h}bb.jpg", bgColor: "1a0404" },
   },
 };
 
-function page({ kit = null, metadata = null, audio = [] } = {}) {
+function page({ kit = null, metadata = null, audio = [], pixel = null } = {}) {
   const sent = [];
   const timers = [];
   const clock = { now: 1_000_000 };
@@ -24,18 +24,25 @@ function page({ kit = null, metadata = null, audio = [] } = {}) {
     kit.addEventListener = (name, handler) => (kit.handlers[name] = handler);
     window.MusicKit = { getInstance: () => kit };
   }
+  const pictures = [];
+  class Image {
+    set src(url) { pictures.push(url); }
+    async decode() { if (!pixel) throw new Error("no picture"); }
+  }
+  const canvas = { getContext: () => ({ drawImage() {}, getImageData: () => ({ data: Array.from({ length: 32 * 32 }, () => [...pixel, 255]).flat() }) }) };
   vm.runInNewContext(read("page.js"), {
+    Image,
     window, location: { origin: "https://music.apple.com" }, navigator: { mediaSession: { metadata } }, HTMLMediaElement: class {},
-    document: { querySelectorAll: () => audio, addEventListener() {} }, setInterval: (f) => timers.push(f), Date: { now: () => clock.now },
+    document: { createElement: () => canvas, querySelectorAll: () => audio, addEventListener() {} }, setInterval: (f) => timers.push(f), Date: { now: () => clock.now },
   });
-  return { sent, wait: (seconds) => { for (let i = 0; i < seconds; i++) { clock.now += 1000; timers.forEach((f) => f()); } } };
+  return { sent, pictures, wait: (seconds) => { for (let i = 0; i < seconds; i++) { clock.now += 1000; timers.forEach((f) => f()); } } };
 }
 
 test("a playing song is read exactly", () => {
   const { sent } = page({ kit: { nowPlayingItem: SULFUR, playbackState: 2, currentPlaybackTime: 8, currentPlaybackDuration: 277.8 } });
   assert.deepEqual(sent, [{
     kind: "whistletune", origin: "https://music.apple.com", state: "playing", title: "Sulfur", artist: "Slipknot", album: "All Hope Is Gone",
-    released: "2008-07-07", art: "https://is1-ssl.mzstatic.com/a/1024x1024bb.jpg", url: SULFUR.attributes.url, position: 8, duration: 277.8, live: false,
+    released: "2008-07-07", art: "https://is1-ssl.mzstatic.com/a/1024x1024bb.jpg", color: "1a0404", url: SULFUR.attributes.url, position: 8, duration: 277.8, live: false,
   }]);
 });
 
@@ -53,6 +60,19 @@ test("reports every 5 s while playing, every 30 s while paused, and at once on a
   wait(60);
   assert.equal(sent.at(-1).state, "stopped");
   assert.equal(sent.length, 7);
+});
+
+test("the cover's average colour is read once, from a tiny copy", async () => {
+  const kit = { nowPlayingItem: SULFUR, playbackState: 2, currentPlaybackTime: 8, currentPlaybackDuration: 277.8 };
+  const { sent, pictures, wait } = page({ kit, pixel: [90, 107, 8] });
+  await new Promise(setImmediate);
+  wait(10);
+  assert.equal(sent.at(-1).color, "5a6b08");
+  assert.deepEqual(pictures, ["https://is1-ssl.mzstatic.com/a/32x32bb.jpg"]);
+  const grey = page({ kit, pixel: [40, 40, 40] });
+  await new Promise(setImmediate);
+  grey.wait(5);
+  assert.equal(grey.sent.at(-1).color, "282828");
 });
 
 test("nothing is sent when nothing plays", () => {

@@ -4,13 +4,14 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from whistletune import activity, config, lookup, mpris  # noqa: E402
+from whistletune import activity, colors, config, lookup, mpris  # noqa: E402
 from whistletune.core import Core  # noqa: E402
 from whistletune.model import State, Track, art_url, parse_state, song_url  # noqa: E402
 
@@ -54,6 +55,11 @@ class Messages(unittest.TestCase):
             self.assertEqual(art_url(bad), "", bad)
         self.assertEqual((song_url(URL), art_url(ART)), (URL, ART))
 
+    def test_color(self):
+        self.assertEqual(parse_state(message(color="5a6b4c"), 0).track.color, "5a6b4c")
+        for bad in ("../../x", "5A6B4C", "5a6b4", 123456, None):
+            self.assertEqual(parse_state(message(color=bad), 0).track.color, "")
+
     def test_radio_has_no_length(self):
         state = parse_state(message(live=True, duration=100, position=5), 0)
         self.assertEqual((state.track.duration, state.position, state.track.live), (None, None, True))
@@ -69,9 +75,23 @@ class Card(unittest.TestCase):
 
     def test_paused(self):
         card = activity.build(State(SONG, False, 108.4, 1000.0))
-        self.assertNotIn("timestamps", card)
+        self.assertEqual(card["timestamps"], {})  # empty, not missing: see activity.py
         self.assertEqual(card["assets"]["small_text"], "Paused at 1:48 / 4:37")
         self.assertTrue(card["assets"]["small_image"].endswith("/pause.png"))
+
+    def test_pause_icon_fits_the_cover(self):
+        self.assertEqual([colors.pause_shade(c) for c in ("000000", "ffffff", "808080", "cc2020", "20cc20", "2030cc", "6b7a55", "5e6256", "010000")],
+                         ["grey-l12", "grey-l27", "grey-l27", "h000-s65-l27", "h120-s65-l27", "h240-s65-l27", "h080-s20-l27", "h080-s20-l27", "grey-l12"])
+        card = activity.build(State(replace(SONG, color="cc2020"), False, 1.0, 0.0))
+        self.assertTrue(card["assets"]["small_image"].endswith("/assets/discord/pause/h000-s65-l27.png"))
+
+    def test_every_pause_icon_exists(self):
+        pictures = {p.stem for p in (ROOT / "assets/discord/pause").iterdir()}
+        self.assertEqual(pictures, {shade[0] for shade in colors.every_shade()})
+        for value in range(0, 1 << 24, 4999):
+            self.assertIn(colors.pause_shade(f"{value:06x}"), pictures)
+        for picture in (activity.NO_COVER, activity.PAUSED):
+            self.assertTrue((ROOT / "assets/discord" / picture.rsplit("/", 1)[1]).is_file())
 
     def test_options(self):
         card = activity.build(State(SONG, True, 1.0, 0.0), show_year=False, button=False)

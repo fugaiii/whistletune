@@ -18,6 +18,7 @@ class Track:
     url: str = ""
     duration: float | None = None  # seconds; None = unknown or live
     live: bool = False
+    color: str = ""  # the cover's average colour, "rrggbb"
 
     @property
     def key(self):
@@ -66,6 +67,10 @@ def art_url(value):
     return _https(value, lambda host: host.endswith(".mzstatic.com"))
 
 
+def hex_color(value):
+    return value if isinstance(value, str) and re.fullmatch(r"[0-9a-f]{6}", value) else ""
+
+
 def year(value):
     match = re.match(r"(\d{4})(?:-|$)", value) if isinstance(value, str) else None
     return match.group(1) if match and 1000 <= int(match.group(1)) <= 2999 else ""
@@ -97,5 +102,6 @@ def parse_state(data, now):
         url=song_url(data.get("url")),
         duration=duration,
         live=live,
+        color=hex_color(data.get("color")),
     )
     return State(track, data["state"] == "playing", position, now)
