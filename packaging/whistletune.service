@@ -1,0 +1,12 @@
+[Unit]
+Description=Whistletune: shows what you play on Apple Music (web) on your Discord profile
+Documentation=https://github.com/fugaiii/whistletune
+
+[Service]
+ExecStart=%h/.local/bin/whistletune run
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

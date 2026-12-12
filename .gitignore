@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+dist/
+node_modules/
+# never commit personal settings or keys
+config.toml
+*.env

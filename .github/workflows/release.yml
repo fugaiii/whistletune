@@ -1,0 +1,23 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: python3 -m unittest discover -s tests -t .
+      - run: node --test tests/extension.test.mjs
+      - name: The tag matches the version
+        run: grep -qx "VERSION = \"${GITHUB_REF_NAME#v}\"" src/whistletune/__init__.py
+      - run: packaging/build.sh
+      - run: packaging/release-notes.sh "${GITHUB_REF_NAME#v}" > notes.md
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

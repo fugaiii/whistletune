@@ -1,0 +1,58 @@
+# Help and questions
+
+**First try `whistletune doctor`.** It checks everything and tells you how to fix what it finds.
+
+## Load the extension by hand (Firefox, Zen)
+
+1. Download `whistletune-firefox.zip` from the [newest release](https://github.com/fugaiii/whistletune/releases/latest). Don't unpack it.
+2. Open `about:debugging#/runtime/this-firefox` in the address bar.
+3. Click **Load Temporary Add-on...** and choose the file.
+
+The browser forgets it when you close it. That is a Firefox rule for extensions that didn't come from Firefox Add-ons.
+
+## Can the card just say "Listening to Apple Music"?
+
+No. Discord doesn't allow an app to appear under another product's name, and Apple doesn't allow its name as the name of somebody else's app. "Whistletune for Apple Music" is fine, so that's what the card says. In the member list, your friends see the song.
+
+## Nothing shows up on my profile
+
+1. Is the Discord **desktop app** open? Discord in a browser tab can't show this.
+2. In Discord, open **User Settings > Activity Privacy** and allow sharing your activity. Whistletune respects that setting and can't get around it. If your status is "Invisible", nobody sees your activity either.
+3. Did you install the extension while music.apple.com was already open? Reload that page.
+4. Click the extension's icon. It says what is missing.
+
+## I don't see the button
+
+Nobody sees the buttons on their own profile. Your friends do.
+
+## The progress bar is wrong or missing
+
+Without the extension, the browser reports a wrong position for Apple Music, so Whistletune counts from the moment the song changed. If it didn't see the song start, it shows no bar. Install the extension for the exact position.
+
+## The cover is a whistle
+
+It didn't find the cover of exactly this release. It would rather show a whistle than the cover of another album. Songs you uploaded yourself often have no public cover.
+
+## It updates a few seconds late
+
+Discord allows 5 updates in 20 seconds, and Whistletune stays below that. If you skip through many songs, only the last one is sent.
+
+## Does it work with...
+
+- **Discord from Flatpak or Snap:** yes.
+- **Modified Discord apps:** no, and it won't. They are against Discord's terms.
+- **Private windows:** no, on purpose.
+- **The Apple Music app, Windows or macOS:** no.
+- **Other programs that show something on Discord:** yes, each has its own connection. Discord decides which card it shows first.
+
+## See what the program is doing
+
+```
+journalctl --user -u whistletune -n 50
+```
+
+Song titles only appear there if you set `log_level = "debug"`.
+
+## Still stuck, or something breaks a rule?
+
+[Open an issue](https://github.com/fugaiii/whistletune/issues). Please leave out your Application ID.

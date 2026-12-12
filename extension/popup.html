@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Whistletune</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header>
+      <img src="icons/48.png" alt="" width="28" height="28">
+      <h1>Whistletune</h1>
+    </header>
+
+    <main aria-live="polite">
+      <p id="status">Looking for the program…</p>
+      <p id="song" hidden></p>
+      <p id="help" hidden></p>
+    </main>
+
+    <label id="sharing" hidden>
+      <span>Show my music on Discord<small>Everyone who can see your activity sees the song</small></span>
+      <input type="checkbox" role="switch">
+    </label>
+
+    <button id="access" type="button" hidden>Allow access to Apple Music</button>
+
+    <details>
+      <summary>Port</summary>
+      <label>Only change this if you changed it in the program too <input id="port" type="number" min="1024" max="65535"></label>
+    </details>
+
+    <footer>
+      <a href="https://github.com/fugaiii/whistletune/blob/main/docs/guide.md" target="_blank">Help</a>
+      <a href="https://github.com/fugaiii/whistletune/issues" target="_blank">Report a problem</a>
+      <a href="https://github.com/fugaiii/whistletune/blob/main/PRIVACY.md" target="_blank">Privacy</a>
+    </footer>
+    <p class="note">Unofficial. Not affiliated with Apple or Discord.</p>
+    <script src="program.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

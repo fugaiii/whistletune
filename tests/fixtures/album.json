@@ -1,0 +1,52 @@
+{
+ "resultCount": 16,
+ "results": [
+  {
+   "wrapperType": "collection",
+   "collectionId": 1524813205,
+   "artistName": "Slipknot",
+   "collectionName": "All Hope Is Gone (Deluxe Edition)",
+   "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/06/3c/77/063c7719-c241-442a-9032-b1e348026574/075679806314.jpg/100x100bb.jpg",
+   "releaseDate": "2014-01-01T00:00:00Z"
+  },
+  {
+   "wrapperType": "track",
+   "kind": "song",
+   "trackId": 1524813576,
+   "collectionId": 1524813205,
+   "artistName": "Slipknot",
+   "collectionName": "All Hope Is Gone (Deluxe Edition)",
+   "trackName": "Gematria (The Killing Name)",
+   "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/06/3c/77/063c7719-c241-442a-9032-b1e348026574/075679806314.jpg/100x100bb.jpg",
+   "releaseDate": "2008-08-20T12:00:00Z",
+   "trackTimeMillis": 361533,
+   "trackViewUrl": "https://music.apple.com/us/album/gematria-the-killing-name/1524813205?i=1524813576&uo=4"
+  },
+  {
+   "wrapperType": "track",
+   "kind": "song",
+   "trackId": 1524813577,
+   "collectionId": 1524813205,
+   "artistName": "Slipknot",
+   "collectionName": "All Hope Is Gone (Deluxe Edition)",
+   "trackName": "Sulfur",
+   "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/06/3c/77/063c7719-c241-442a-9032-b1e348026574/075679806314.jpg/100x100bb.jpg",
+   "releaseDate": "2008-07-07T12:00:00Z",
+   "trackTimeMillis": 277800,
+   "trackViewUrl": "https://music.apple.com/us/album/sulfur/1524813205?i=1524813577&uo=4"
+  },
+  {
+   "wrapperType": "track",
+   "kind": "song",
+   "trackId": 1524813585,
+   "collectionId": 1524813205,
+   "artistName": "Slipknot",
+   "collectionName": "All Hope Is Gone (Deluxe Edition)",
+   "trackName": "Psychosocial",
+   "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/06/3c/77/063c7719-c241-442a-9032-b1e348026574/075679806314.jpg/100x100bb.jpg",
+   "releaseDate": "2008-07-07T12:00:00Z",
+   "trackTimeMillis": 283813,
+   "trackViewUrl": "https://music.apple.com/us/album/psychosocial/1524813205?i=1524813585&uo=4"
+  }
+ ]
+}

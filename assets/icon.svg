@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- whistle: mouthpiece, body, ring -->
+  <circle cx="17" cy="77" r="8" fill="none" stroke="#1f2a37" stroke-width="6"/>
+  <path fill="#f2603c" d="M56 46h60a6 6 0 0 1 6 6v17a6 6 0 0 1-6 6H91.500A36 36 0 1 1 56 46Z"/>
+  <path fill="#ff8a66" d="M56 46h60a6 6 0 0 1 6 6v4H56a36 36 0 0 0-35.400 30.500A36 36 0 0 1 56 46Z"/>
+  <path fill="#1f2a37" d="M74 46h19l-9 17H74Z"/>
+  <circle cx="56" cy="82" r="16" fill="#1f2a37"/>
+  <circle cx="56" cy="82" r="7.500" fill="#ffd166"/>
+  <!-- the tune -->
+  <path fill="none" stroke="#14a594" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round" d="M93 31V8l21-5v22"/>
+  <ellipse cx="86.500" cy="31.500" rx="8.500" ry="6.500" fill="#14a594"/>
+  <ellipse cx="107.500" cy="25.500" rx="8.500" ry="6.500" fill="#14a594"/>
+</svg>

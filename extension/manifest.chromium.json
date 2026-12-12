@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Whistletune",
+  "version": "0.1.0",
+  "description": "Shows what you play on Apple Music (web) on your Discord profile. Needs the free Whistletune program for Linux. Unofficial.",
+  "homepage_url": "https://github.com/fugaiii/whistletune",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "96": "icons/96.png",
+    "128": "icons/128.png"
+  },
+  "incognito": "not_allowed",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://music.apple.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src http://127.0.0.1:*"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.apple.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://music.apple.com/*"
+      ],
+      "js": [
+        "page.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_title": "Whistletune",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "minimum_chrome_version": "116"
+}
