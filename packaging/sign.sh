@@ -15,7 +15,7 @@ export WEB_EXT_API_KEY WEB_EXT_API_SECRET # not as options: those show up in the
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 mkdir "$TMP/src" "$TMP/out"
-cp -r ./*.js popup.html popup.css icons "$TMP/src/"
+cp -r ./*.js popup.html popup.css "$TMP/src/"
 cp manifest.firefox.json "$TMP/src/manifest.json"
 export npm_config_cache="$TMP/npm" npm_config_ignore_scripts=true npm_config_update_notifier=false
 npx --yes "$WEB_EXT" lint --source-dir "$TMP/src" --self-hosted

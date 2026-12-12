@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- The whistle icon is gone everywhere. The extension's button now has your browser's standard icon.
+- Songs without a cover show no picture instead of a whistle.
+
 ## 0.1.2
 
 - The extension for Firefox, Zen and similar browsers is now signed by Mozilla. Add it once and it stays, also after you close the browser, and it updates by itself.

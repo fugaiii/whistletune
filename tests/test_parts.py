@@ -92,8 +92,7 @@ class Card(unittest.TestCase):
         self.assertEqual(pictures, {shade[0] for shade in colors.every_shade()})
         for value in range(0, 1 << 24, 4999):
             self.assertIn(colors.pause_shade(f"{value:06x}"), pictures)
-        for picture in (activity.NO_COVER, activity.PAUSED):
-            self.assertTrue((ROOT / "assets/discord" / picture.rsplit("/", 1)[1]).is_file())
+        self.assertTrue((ROOT / "assets/discord" / activity.PAUSED.rsplit("/", 1)[1]).is_file())
 
     def test_options(self):
         card = activity.build(State(SONG, True, 1.0, 0.0), show_year=False, button=False)
@@ -104,9 +103,16 @@ class Card(unittest.TestCase):
     def test_little_information(self):
         card = activity.build(State(Track("7"), True, None, 0.0))
         self.assertEqual(card["details"], "7\u200b")
-        self.assertEqual(card["assets"], {"large_image": activity.NO_COVER})
+        self.assertNotIn("assets", card)
         for missing in ("state", "timestamps", "buttons", "details_url"):
             self.assertNotIn(missing, card)
+
+    def test_without_a_cover_there_is_no_stand_in_picture(self):
+        song = replace(SONG, art="")
+        self.assertEqual(activity.build(State(song, True, 1.0, 0.0))["assets"], {"large_text": "All Hope Is Gone (Deluxe Edition) · 2008"})
+        paused = activity.build(State(song, False, 1.0, 0.0))["assets"]
+        self.assertEqual(paused["large_image"], activity.PAUSED)  # Discord only shows the small picture on top of a large one
+        self.assertNotIn("small_image", paused)
 
     def test_radio(self):
         self.assertEqual(activity.build(State(Track("Apple Music 1", live=True), True, None, 0.0))["state"], "Live radio")

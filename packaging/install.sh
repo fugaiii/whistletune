@@ -54,4 +54,4 @@ esac
 echo
 echo "Two steps left:"
 echo "  1. Run:  $COMMAND setup"
-echo "  2. Add the browser extension: $REPO#2-add-the-browser-extension"
+echo "  2. Add the browser extension: $REPO#install"

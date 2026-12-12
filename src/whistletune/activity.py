@@ -16,7 +16,6 @@ SHOW_DETAILS = 2  # status_display_type: the member list shows the song instead 
 MAX_TEXT = 128
 MAX_URL = 512
 PICTURES = "https://raw.githubusercontent.com/fugaiii/whistletune/main/assets/discord/"
-NO_COVER = PICTURES + "logo.png"
 PAUSED = PICTURES + "pause.png"
 
 
@@ -54,7 +53,7 @@ def build(state, *, show_album=True, show_year=True, button=True):
     if second_line:
         activity["state"] = fit(second_line)
 
-    assets = {"large_image": track.art or NO_COVER}
+    assets = {"large_image": track.art} if track.art else {}
     caption = " · ".join(p for p in (album_name(track.album) if show_album else "", track.year if show_year else "") if p)
     if caption:
         assets["large_text"] = fit(caption)
@@ -68,16 +67,20 @@ def build(state, *, show_album=True, show_year=True, button=True):
         # A listening that has ended stands still, so we say that it ended at the moment of the pause.
         start = state.at - max(state.position, 1)
         activity["timestamps"] = {"start": round(start * 1000), "end": round(state.at * 1000)}
-        assets["small_image"] = f"{PICTURES}pause/{pause_shade(track.color)}.png" if track.color else PAUSED
+        icon = f"{PICTURES}pause/{pause_shade(track.color)}.png" if track.color else PAUSED
+        assets["small_image" if track.art else "large_image"] = icon
         paused = f"Paused at {clock(state.position)}"
-        assets["small_text"] = f"{paused} / {clock(track.duration)}" if track.duration else paused
+        if track.art:
+            assets["small_text"] = f"{paused} / {clock(track.duration)}" if track.duration else paused
 
     if track.url and len(track.url) <= MAX_URL:
         activity["details_url"] = track.url
-        assets["large_url"] = track.url
+        if "large_image" in assets:
+            assets["large_url"] = track.url
         if button:
             activity["buttons"] = [{"label": "Listen on Apple Music", "url": track.url}]
-    activity["assets"] = assets
+    if assets:
+        activity["assets"] = assets
     return activity
 
 

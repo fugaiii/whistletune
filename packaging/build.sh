@@ -16,7 +16,7 @@ cp packaging/install.sh dist/install.sh
 
 for browser in firefox chromium; do
   mkdir "build/$browser"
-  cp -r extension/*.js extension/popup.html extension/popup.css extension/icons "build/$browser/"
+  cp -r extension/*.js extension/popup.html extension/popup.css "build/$browser/"
   cp "extension/manifest.$browser.json" "build/$browser/manifest.json"
 done
 

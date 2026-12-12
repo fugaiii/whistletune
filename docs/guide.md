@@ -2,6 +2,14 @@
 
 **First try `whistletune doctor`.** It checks everything and tells you how to fix what it finds.
 
+## Add the extension to Chrome
+
+This also works in Brave, Edge, Vivaldi and Opera.
+
+1. Download `whistletune-chromium.zip` from the [newest release](https://github.com/fugaiii/whistletune/releases/latest) and unpack it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the unpacked folder. Keep the folder afterwards.
+
 ## Adding the extension doesn't work (Firefox, Zen)
 
 1. Download `whistletune-firefox.xpi` from the [newest release](https://github.com/fugaiii/whistletune/releases/latest) (right-click, **Save Link As...**).
@@ -19,7 +27,7 @@ No. Discord doesn't allow an app to appear under another product's name, and App
 1. Is the Discord **desktop app** open? Discord in a browser tab can't show this.
 2. In Discord, open **User Settings > Activity Privacy** and allow sharing your activity. Whistletune respects that setting and can't get around it. If your status is "Invisible", nobody sees your activity either.
 3. Did you install the extension while music.apple.com was already open? Reload that page.
-4. Click the extension's icon. It says what is missing.
+4. Click the extension's button. It says what is missing.
 
 ## I don't see the button
 
@@ -33,9 +41,9 @@ Without the extension, the browser reports a wrong position for Apple Music, so 
 
 Discord has no "paused" state, and it can't show a bar that stopped halfway. So the card says that the listening ended where you paused: both numbers show your position, and the bar is full. Point at the pause icon to see the length of the song too. To hide the card when you pause, set [`clear_paused_after = 0`](options.md).
 
-## The cover is a whistle
+## There is no cover
 
-It didn't find the cover of exactly this release. It would rather show a whistle than the cover of another album. Songs you uploaded yourself often have no public cover.
+It didn't find the cover of exactly this release. It would rather show none than the cover of another album. Songs you uploaded yourself often have no public cover.
 
 ## It updates a few seconds late
 
@@ -48,6 +56,11 @@ Discord allows 5 updates in 20 seconds, and Whistletune stays below that. If you
 - **Private windows:** no, on purpose.
 - **The Apple Music app, Windows or macOS:** no.
 - **Other programs that show something on Discord:** yes, each has its own connection. Discord decides which card it shows first.
+
+## Update or remove it
+
+- **Update:** run the install line again. In Firefox and Zen, the extension updates by itself.
+- **Remove:** `~/.local/lib/whistletune/uninstall.sh` (add `--purge` to delete your settings too). Then remove the extension in your browser.
 
 ## See what the program is doing
 

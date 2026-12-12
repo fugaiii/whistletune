@@ -96,7 +96,7 @@ class Releases(unittest.TestCase):
             self.assertEqual(json.loads(signed.read("manifest.json")), manifests[0])
             self.assertEqual(manifests[0]["version"], manifests[1]["version"])
             files = [p for p in (ROOT / "extension").rglob("*") if p.suffix in (".js", ".html", ".css", ".png")]
-            self.assertGreater(len(files), 8)
+            self.assertGreater(len(files), 6)
             for path in files:
                 self.assertEqual(signed.read(str(path.relative_to(ROOT / "extension"))), path.read_bytes(), path.name)
 

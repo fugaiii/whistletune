@@ -13,7 +13,7 @@ Whistletune runs on your own computer. Its makers have no server and receive not
 | Title, artist or album number, and the country in the page's address | Only without the extension: to find the cover, year and length | To Apple's public song search (itunes.apple.com). Turn it off with `lookup = false` |
 | Your Discord Application ID | Discord needs it to know which application is talking | Saved in your settings file, which only you can read. Sent only to your Discord app |
 
-When Discord shows a card, it loads the cover from Apple's picture server, and the pause and whistle pictures from GitHub. Discord does that with its own servers.
+When Discord shows a card, it loads the cover from Apple's picture server, and the pause icon from GitHub. Discord does that with its own servers.
 
 Firefox and similar browsers regularly ask GitHub whether there is a newer version of the extension, as they do for every extension. No songs or settings are sent. You can turn this off for Whistletune in `about:addons`.
 

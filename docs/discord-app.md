@@ -14,7 +14,6 @@ Every program that shows something on a Discord profile needs an "application" a
 
    | Field | What to enter |
    |---|---|
-   | App Icon | optional: [this whistle](../assets/icon.png) |
    | Description | `Shows what I play on Apple Music (web) on my Discord profile. Unofficial, not affiliated with Apple.` |
    | Privacy Policy URL | `https://github.com/fugaiii/whistletune/blob/main/PRIVACY.md` |
 
