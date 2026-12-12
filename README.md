@@ -1,60 +1,88 @@
-<img src="assets/icon.png" alt="" width="96" align="right">
+<h1 align="center">Whistletune</h1>
 
-# Whistletune
+<p align="center">
+Shows what you play on <b>Apple Music in your browser</b> on your Discord profile. For Linux.
+</p>
 
-Shows what you play on **Apple Music in your browser** on your Discord profile, as "Listening to Whistletune for Apple Music": song, artist, album, year, cover and a progress bar. For Linux.
+<p align="center">
+<a href="#install"><b>Install</b></a> ·
+<a href="docs/guide.md">Guide</a> ·
+<a href="docs/options.md">All options</a> ·
+<a href="CHANGELOG.md">What's new</a>
+</p>
 
-<img src="assets/card.png" alt="The card on a Discord profile: Listening to Whistletune for Apple Music, with song, artist, album, year and a progress bar" width="431">
+<p align="center">
+<img src="assets/card.png" width="640" alt="The card on a Discord profile: Listening to Whistletune for Apple Music, with cover, song, artist, album, year and a progress bar">
+</p>
+<p align="center"><i>How it looks on your Discord profile</i></p>
 
-- **Doesn't touch your Discord account.** No password, no token, no modified Discord. It uses the [official connection](https://docs.discord.com/developers/topics/rpc) that the Discord app offers to programs on your computer.
-- **Off until you turn it on**, and off again with one click.
-- **Keeps nothing.** No account, no tracking, no list of your songs. See [PRIVACY.md](PRIVACY.md).
+## Why Whistletune?
+
+- 🔒 **Stays out of your Discord account.** No password, no token, no modified Discord. It uses the
+  [official connection](https://docs.discord.com/developers/topics/rpc) that the Discord app offers to programs on your computer.
+- 🎵 **The real position.** The bar follows when you skip ahead, and the card stands still when you pause.
+- 👋 **Off until you turn it on**, and off again with one click.
+- 🧹 **Keeps nothing.** No account, no tracking, no list of your songs. [Privacy](PRIVACY.md)
+- 📜 **Made to follow Discord's rules for apps.** [Every rule, and how](docs/rules.md)
+- 💗 **Free and open source.** No ads, no paid version. Anyone can read [the code](src) and check all of this.
 
 ## Install
 
-You need Linux, Python 3.11 or newer, the Discord desktop app, and Firefox, Zen, Chrome or a similar browser.
+You need **Linux**, Python 3.11 or newer, the Discord **desktop app**, and Firefox, Zen, Chrome or a similar browser.
 
 ### 1. Install the program
 
-```
+Copy this line into a terminal:
+
+```bash
 curl -fsSL https://github.com/fugaiii/whistletune/releases/latest/download/install.sh | bash
 ```
 
 ### 2. Add the browser extension
 
-- **Firefox, Zen and similar:** in that browser, click **[add the extension](https://github.com/fugaiii/whistletune/releases/latest/download/whistletune-firefox.xpi)**, then confirm. Mozilla checked and signed it, and it updates by itself. [Doesn't work?](docs/guide.md#adding-the-extension-doesnt-work-firefox-zen)
-- **Chrome and similar:** download `whistletune-chromium.zip` from the [newest release](https://github.com/fugaiii/whistletune/releases/latest) and unpack it. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the unpacked folder.
+**Firefox, Zen, LibreWolf, Floorp, Waterfox:** in that browser, open
+**[whistletune-firefox.xpi](https://github.com/fugaiii/whistletune/releases/latest/download/whistletune-firefox.xpi)** and
+click **Add**. It's signed by Mozilla and updates by itself.
+
+**Chrome, Brave, Edge, Vivaldi, Opera:**
+1. Download **`whistletune-chromium.zip`** from the [**Releases page**](https://github.com/fugaiii/whistletune/releases/latest)
+   and unpack it.
+2. Open **`chrome://extensions`** and turn on **Developer mode**.
+3. Click **Load unpacked** and choose that folder. Keep the folder afterwards.
 
 It works without the extension too, but then the progress bar is a guess.
+[Something not working?](docs/guide.md#adding-the-extension-doesnt-work-firefox-zen)
 
 ### 3. Connect it to Discord
 
-```
+```bash
 whistletune setup
 ```
 
-This asks for your own free Discord Application ID. Making one takes about 2 minutes: [here is how](docs/discord-app.md). (Discord's rules don't allow us to include one.)
+This asks for your own free Discord Application ID. Making one takes about 2 minutes: [here is how](docs/discord-app.md).
+(Discord's rules don't allow us to include one.)
 
 Now play something on [music.apple.com](https://music.apple.com).
 
-## Everyday use
+## Using it
 
-| | |
+| Command | What it does |
 |---|---|
-| `whistletune off` / `on` | stop or start showing your music (also in the extension's popup) |
-| `whistletune status` | what is happening right now |
-| `whistletune doctor` | find out why something doesn't work |
+| `whistletune on` / `off` | Start or stop showing your music (also in the extension's popup) |
+| `whistletune status` | What is happening right now |
+| `whistletune doctor` | Find out why something doesn't work |
 
-More: [all options](docs/options.md) · [help and questions](docs/guide.md) · [how Discord's rules are followed](docs/rules.md) · [for developers](docs/developers.md)
+**Updating:** run the install line again (the Firefox extension updates by itself) ·
+**Uninstalling:** `~/.local/lib/whistletune/uninstall.sh` (add `--purge` to delete your settings too) ·
+**[Troubleshooting](docs/guide.md)**
 
-**Remove it:** `~/.local/lib/whistletune/uninstall.sh` (add `--purge` to delete your settings too).
+## Help and license
 
-## Something wrong?
+Found a bug, have an idea, or think that the program or somebody using it breaks a rule?
+[Open an issue](https://github.com/fugaiii/whistletune/issues). Every report gets read.
+Want to work on the code? See [For developers](docs/developers.md).
 
-[Report a problem](https://github.com/fugaiii/whistletune/issues), also if you think the program or somebody using it breaks a rule. Every report gets read.
+Whistletune is free software under the [GPL-3.0](LICENSE): use it, change it and share it, as long as shared versions stay open source.
 
----
-
-Whistletune is an independent, unofficial project. It is not affiliated with, authorized, sponsored or approved by Apple Inc. or Discord Inc. Apple and Apple Music are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Discord is a trademark of Discord Inc.
-
-License: [GPL-3.0](LICENSE)
+It is an independent, unofficial project, not affiliated with, authorized, sponsored or approved by Apple Inc. or Discord Inc.
+Apple and Apple Music are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Discord is a trademark of Discord Inc.
