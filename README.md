@@ -4,6 +4,8 @@
 
 Shows what you play on **Apple Music in your browser** on your Discord profile, as "Listening to Whistletune for Apple Music": song, artist, album, year, cover and a progress bar. For Linux.
 
+<img src="assets/card.png" alt="The card on a Discord profile: Listening to Whistletune for Apple Music, with song, artist, album, year and a progress bar" width="431">
+
 - **Doesn't touch your Discord account.** No password, no token, no modified Discord. It uses the [official connection](https://docs.discord.com/developers/topics/rpc) that the Discord app offers to programs on your computer.
 - **Off until you turn it on**, and off again with one click.
 - **Keeps nothing.** No account, no tracking, no list of your songs. See [PRIVACY.md](PRIVACY.md).
