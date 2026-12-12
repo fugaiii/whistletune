@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Whistletune",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Shows what you play on Apple Music (web) on your Discord profile. Needs the free Whistletune program for Linux. Unofficial.",
   "homepage_url": "https://github.com/fugaiii/whistletune",
   "icons": {

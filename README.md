@@ -22,7 +22,7 @@ curl -fsSL https://github.com/fugaiii/whistletune/releases/latest/download/insta
 
 ### 2. Add the browser extension
 
-- **Firefox, Zen and similar:** the Firefox Add-ons page is on its way. Until then you can [load it by hand](docs/guide.md#load-the-extension-by-hand-firefox-zen), which lasts until you close the browser.
+- **Firefox, Zen and similar:** in that browser, click **[add the extension](https://github.com/fugaiii/whistletune/releases/latest/download/whistletune-firefox.xpi)**, then confirm. Mozilla checked and signed it, and it updates by itself. [Doesn't work?](docs/guide.md#adding-the-extension-doesnt-work-firefox-zen)
 - **Chrome and similar:** download `whistletune-chromium.zip` from the [newest release](https://github.com/fugaiii/whistletune/releases/latest) and unpack it. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the unpacked folder.
 
 It works without the extension too, but then the progress bar is a guess.

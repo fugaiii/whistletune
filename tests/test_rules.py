@@ -1,9 +1,11 @@
 """Checks the promises in docs/rules.md, so that a later change can't break Discord's rules by accident."""
 
+import json
 import re
 import subprocess
 import sys
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,13 +83,22 @@ class DiscordRules(unittest.TestCase):
 
 
 class Releases(unittest.TestCase):
-    def test_one_version_everywhere_and_in_the_changelog(self):
-        import json
+    def test_the_version_is_in_the_changelog(self):
         from whistletune import VERSION
-        for name in ("firefox", "chromium"):
-            self.assertEqual(json.loads((ROOT / f"extension/manifest.{name}.json").read_text())["version"], VERSION)
         notes = subprocess.run([ROOT / "packaging/release-notes.sh", VERSION], capture_output=True, text=True)
         self.assertEqual(notes.returncode, 0, notes.stderr)
+
+    def test_the_signed_extension_is_the_current_one(self):
+        # Fails after a change in extension/? Raise "version" in both manifests and run packaging/sign.sh
+        with zipfile.ZipFile(ROOT / "extension/whistletune-firefox.xpi") as signed:
+            self.assertIn("META-INF/mozilla.rsa", signed.namelist())
+            manifests = [json.loads((ROOT / f"extension/manifest.{name}.json").read_text()) for name in ("firefox", "chromium")]
+            self.assertEqual(json.loads(signed.read("manifest.json")), manifests[0])
+            self.assertEqual(manifests[0]["version"], manifests[1]["version"])
+            files = [p for p in (ROOT / "extension").rglob("*") if p.suffix in (".js", ".html", ".css", ".png")]
+            self.assertGreater(len(files), 8)
+            for path in files:
+                self.assertEqual(signed.read(str(path.relative_to(ROOT / "extension"))), path.read_bytes(), path.name)
 
     def test_every_option_is_explained(self):
         from whistletune.config import Config

@@ -15,6 +15,8 @@ Whistletune runs on your own computer. Its makers have no server and receive not
 
 When Discord shows a card, it loads the cover from Apple's picture server, and the pause and whistle pictures from GitHub. Discord does that with its own servers.
 
+Firefox and similar browsers regularly ask GitHub whether there is a newer version of the extension, as they do for every extension. No songs or settings are sent. You can turn this off for Whistletune in `about:addons`.
+
 ## What it never uses
 
 - Your Discord password, token, messages, friends or servers. When a program connects, the Discord app sends your Discord name and picture as a greeting. Whistletune throws that away without using, saving or showing it.

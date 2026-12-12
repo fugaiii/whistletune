@@ -22,14 +22,16 @@ whistletune (Python, no dependencies, systemd user service)
 python3 -m unittest discover -s tests -t .
 node --test tests/extension.test.mjs
 packaging/install.sh        # installs this folder's version for you
-packaging/build.sh          # builds dist/
+packaging/build.sh          # builds dist/ and the unpacked extensions in build/
 ```
 
 Tests never talk to a real Discord: `WHISTLETUNE_DISCORD_DIR` points the program at the pretend one in `tests/fake_discord.py`.
 
 `python3 tests/firefox_check.py` plays real songs in a throwaway Firefox with a pretend Discord and prints the cards. Run it after changing `page.js`, because Apple can change its player at any time.
 
-To load the extension in Firefox for a try: `packaging/build.sh`, then open `about:debugging#/runtime/this-firefox`, **Load Temporary Add-on**, and choose `dist/whistletune-firefox.zip`.
+To load the extension in Firefox for a try: `packaging/build.sh`, then open `about:debugging#/runtime/this-firefox`, **Load Temporary Add-on**, and choose `build/firefox/manifest.json`. Firefox forgets it when you close it.
+
+Firefox only keeps extensions signed by Mozilla. After a change in `extension/`, raise the version in both manifests, run `packaging/sign.sh` (needs your own Mozilla API keys) and commit `extension/whistletune-firefox.xpi`. A test checks this.
 
 ## Local connection
 
@@ -43,4 +45,4 @@ Every request needs the header `X-Whistletune: 1`. A website can't send it witho
 
 - **Read [rules.md](rules.md) before changing what is sent to Discord.** Never commit an Application ID, not even in a test or a screenshot. `tests/test_rules.py` looks for them.
 - Every fix gets a test, and every release a part at the top of `CHANGELOG.md`.
-- The version is in `src/whistletune/__init__.py` and both manifests. A tag `v1.2.3` makes the release.
+- The program's version is in `src/whistletune/__init__.py`. The extension has its own in both manifests, raised only when the extension changes. A tag `v1.2.3` makes the release.

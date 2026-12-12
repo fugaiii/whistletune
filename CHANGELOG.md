@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- The extension for Firefox, Zen and similar browsers is now signed by Mozilla. Add it once and it stays, also after you close the browser, and it updates by itself.
+
+If you loaded the extension by hand before, close the browser, open it again and then [add the extension](https://github.com/fugaiii/whistletune/releases/latest/download/whistletune-firefox.xpi).
+
 ## 0.1.1
 
 - When you pause, the card stands still at your position. Before, Discord kept counting.

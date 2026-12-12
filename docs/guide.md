@@ -2,13 +2,13 @@
 
 **First try `whistletune doctor`.** It checks everything and tells you how to fix what it finds.
 
-## Load the extension by hand (Firefox, Zen)
+## Adding the extension doesn't work (Firefox, Zen)
 
-1. Download `whistletune-firefox.zip` from the [newest release](https://github.com/fugaiii/whistletune/releases/latest). Don't unpack it.
-2. Open `about:debugging#/runtime/this-firefox` in the address bar.
-3. Click **Load Temporary Add-on...** and choose the file.
+1. Download `whistletune-firefox.xpi` from the [newest release](https://github.com/fugaiii/whistletune/releases/latest) (right-click, **Save Link As...**).
+2. Open `about:addons` in the address bar.
+3. Click the gear, then **Install Add-on From File...** and choose the file.
 
-The browser forgets it when you close it. That is a Firefox rule for extensions that didn't come from Firefox Add-ons.
+You need Firefox 140 or newer, or a browser based on it. The extension has no page on Firefox Add-ons, so you can't find it by searching there.
 
 ## Can the card just say "Listening to Apple Music"?
 
