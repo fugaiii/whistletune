@@ -6,5 +6,8 @@
   "homepage": { "en-US": "https://github.com/fugaiii/whistletune" },
   "support_url": { "en-US": "https://github.com/fugaiii/whistletune/issues" },
   "categories": ["photos-music-videos", "social-communication"],
-  "version": { "license": "GPL-3.0-only" }
+  "version": {
+    "license": "GPL-3.0-only",
+    "approval_notes": "The code is plain JavaScript: nothing is minified, bundled or generated, and no remote code is loaded.\n\nHow to test on Linux, with the Discord desktop app running:\n1. Install the companion program: https://github.com/fugaiii/whistletune#install (its setup asks for the Application ID of a free Discord application; the guide is linked there).\n2. Add the extension, open its popup and turn on \"Show my music on Discord\".\n3. Play a song on music.apple.com. Without an Apple Music subscription, 30-second previews play.\n\npage.js runs in the page's own world because the player's state (window.MusicKit) can only be read there. The extension talks only to 127.0.0.1, where the companion program listens, and loads a small copy of the album cover from Apple's picture server to work out its average colour."
+  }
 }
