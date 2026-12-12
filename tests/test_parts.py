@@ -75,7 +75,9 @@ class Card(unittest.TestCase):
 
     def test_paused(self):
         card = activity.build(State(SONG, False, 108.4, 1000.0))
-        self.assertEqual(card["timestamps"], {})  # empty, not missing: see activity.py
+        self.assertEqual(card["timestamps"], {"start": 891600, "end": 1000000})  # it has ended, so the counter stands still
+        self.assertEqual(activity.build(State(SONG, False, 0.0, 1000.0))["timestamps"], {"start": 999000, "end": 1000000})
+        self.assertIsNone(activity.build(State(SONG, False, None, 1000.0)))
         self.assertEqual(card["assets"]["small_text"], "Paused at 1:48 / 4:37")
         self.assertTrue(card["assets"]["small_image"].endswith("/pause.png"))
 

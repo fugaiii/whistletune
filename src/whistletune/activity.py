@@ -39,7 +39,10 @@ def album_name(value):
 
 
 def build(state, *, show_album=True, show_year=True, button=True):
+    """The card, or None when there should be none."""
     track = state.track
+    if not state.playing and state.position is None:
+        return None  # e.g. radio: we can't stop Discord's counter then (see below), so a paused card would be wrong
     activity = {
         "name": NAME,
         "type": LISTENING,
@@ -61,12 +64,13 @@ def build(state, *, show_album=True, show_year=True, button=True):
             start = state.at - state.position
             activity["timestamps"] = {"start": round(start * 1000), "end": round((start + track.duration) * 1000)}
     else:
-        activity["timestamps"] = {}  # without this field, Discord counts the time since the card appeared
+        # Discord has no "paused". Without times, or with an empty field, it counts the time since the card appeared.
+        # A listening that has ended stands still, so we say that it ended at the moment of the pause.
+        start = state.at - max(state.position, 1)
+        activity["timestamps"] = {"start": round(start * 1000), "end": round(state.at * 1000)}
         assets["small_image"] = f"{PICTURES}pause/{pause_shade(track.color)}.png" if track.color else PAUSED
-        paused = "Paused"
-        if state.position is not None and track.duration:
-            paused += f" at {clock(state.position)} / {clock(track.duration)}"
-        assets["small_text"] = paused
+        paused = f"Paused at {clock(state.position)}"
+        assets["small_text"] = f"{paused} / {clock(track.duration)}" if track.duration else paused
 
     if track.url and len(track.url) <= MAX_URL:
         activity["details_url"] = track.url
