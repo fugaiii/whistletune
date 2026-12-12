@@ -12,21 +12,21 @@ A browser extension sees which song is playing and tells a small program on your
 
 ## Install
 
-1. Install the program (needs Python 3.11 or newer):
+**1.** Install the program (needs Python 3.11 or newer):
 
-   ```
-   curl -fsSL https://github.com/fugaiii/whistletune/releases/latest/download/install.sh | bash
-   ```
+```
+curl -fsSL https://github.com/fugaiii/whistletune/releases/latest/download/install.sh | bash
+```
 
-2. Add the extension: **[Firefox, Zen](https://github.com/fugaiii/whistletune/releases/latest/download/whistletune-firefox.xpi)** or **[Chrome](docs/guide.md#add-the-extension-to-chrome)**
+**2.** Add the extension: **[Firefox, Zen](https://github.com/fugaiii/whistletune/releases/latest/download/whistletune-firefox.xpi)** or **[Chrome](docs/guide.md#add-the-extension-to-chrome)**
 
-3. Connect it to the Discord desktop app:
+**3.** Connect it to the Discord desktop app:
 
-   ```
-   whistletune setup
-   ```
+```
+whistletune setup
+```
 
-   It asks for your own free Discord Application ID. [How to get one](docs/discord-app.md)
+It asks for your own free Discord Application ID. [How to get one](docs/discord-app.md)
 
 `whistletune off` hides your music, `whistletune on` shows it again.
 
