@@ -18,6 +18,18 @@ This also works in Brave, Edge, Vivaldi and Opera.
 
 You need Firefox 140 or newer, or a browser based on it. The extension has no page on Firefox Add-ons, so you can't find it by searching there.
 
+## Why does it want access to 127.0.0.1?
+
+`127.0.0.1` is your own computer, not a website. The extension hands the song to the Whistletune program there, and the program gives it to your Discord app. "Collects website content" in the same window means the details of that song.
+
+**Another program uses 127.0.0.1 too?** That's fine. Many programs do, and each has its own port, like apartments in one building. Whistletune uses port 47865.
+
+Only two programs with the same port get in each other's way. Then `whistletune doctor` says that the program isn't running, and [its log](#see-what-the-program-is-doing) says `Address already in use`. To change the port:
+
+1. Set another number in `~/.config/whistletune/config.toml`, for example `port = 47866`.
+2. Run `whistletune restart`.
+3. Enter the same number under **Port** in the extension's popup.
+
 ## Can the card just say "Listening to Apple Music"?
 
 No. Discord doesn't allow an app to appear under another product's name, and Apple doesn't allow its name as the name of somebody else's app. "Whistletune for Apple Music" is fine, so that's what the card says. In the member list, your friends see the song.

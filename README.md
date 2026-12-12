@@ -18,7 +18,7 @@ A browser extension sees which song is playing and tells a small program on your
 curl -fsSL https://github.com/fugaiii/whistletune/releases/latest/download/install.sh | bash
 ```
 
-**2.** Add the extension: **[Firefox, Zen](https://github.com/fugaiii/whistletune/releases/latest/download/whistletune-firefox.xpi)** or **[Chrome](docs/guide.md#add-the-extension-to-chrome)**
+**2.** Add the extension: **[Firefox, Zen](https://github.com/fugaiii/whistletune/releases/latest/download/whistletune-firefox.xpi)** or **[Chrome](docs/guide.md#add-the-extension-to-chrome)** ([why 127.0.0.1?](docs/guide.md#why-does-it-want-access-to-127001))
 
 **3.** Connect it to the Discord desktop app:
 
