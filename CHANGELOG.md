@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- The member list now shows the artist, like "Listening to Nirvana". Before, it showed the song. The card on your profile stays the same.
+
 ## 0.1.3
 
 - The whistle icon is gone everywhere. The extension's button now has your browser's standard icon.

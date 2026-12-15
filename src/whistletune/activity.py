@@ -12,7 +12,7 @@ from .colors import pause_shade
 # would mean pretending to be Apple's app; Apple allows its name after words like "for" (see docs/rules.md).
 NAME = "Whistletune for Apple Music"
 LISTENING = 2  # activity type
-SHOW_DETAILS = 2  # status_display_type: the member list shows the song instead of the app's name
+SHOW_ARTIST, SHOW_SONG = 1, 2  # status_display_type: what the member list shows after "Listening to" instead of the app's name
 MAX_TEXT = 128
 MAX_URL = 512
 PICTURES = "https://raw.githubusercontent.com/fugaiii/whistletune/main/assets/discord/"
@@ -45,7 +45,7 @@ def build(state, *, show_album=True, show_year=True, button=True):
     activity = {
         "name": NAME,
         "type": LISTENING,
-        "status_display_type": SHOW_DETAILS,
+        "status_display_type": SHOW_ARTIST if track.artist else SHOW_SONG,
         "details": fit(track.title),
         "instance": False,
     }

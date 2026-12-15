@@ -68,7 +68,7 @@ class Messages(unittest.TestCase):
 class Card(unittest.TestCase):
     def test_playing(self):
         self.assertEqual(activity.build(State(SONG, True, 10.0, 1000.0)), {
-            "name": "Whistletune for Apple Music", "type": 2, "status_display_type": 2, "details": "Sulfur", "details_url": URL, "state": "Slipknot", "instance": False,
+            "name": "Whistletune for Apple Music", "type": 2, "status_display_type": 1, "details": "Sulfur", "details_url": URL, "state": "Slipknot", "instance": False,
             "timestamps": {"start": 990000, "end": 1267800},
             "assets": {"large_image": ART, "large_text": "All Hope Is Gone (Deluxe Edition) · 2008", "large_url": URL},
             "buttons": [{"label": "Listen on Apple Music", "url": URL}]})
@@ -113,6 +113,11 @@ class Card(unittest.TestCase):
         paused = activity.build(State(song, False, 1.0, 0.0))["assets"]
         self.assertEqual(paused["large_image"], activity.PAUSED)  # Discord only shows the small picture on top of a large one
         self.assertNotIn("small_image", paused)
+
+    def test_the_member_list_shows_the_artist(self):
+        for playing in (True, False):
+            self.assertEqual(activity.build(State(SONG, playing, 1.0, 0.0))["status_display_type"], 1)  # 1 = "state", the artist
+        self.assertEqual(activity.build(State(Track("7"), True, None, 0.0))["status_display_type"], 2)  # no artist: the song
 
     def test_radio(self):
         self.assertEqual(activity.build(State(Track("Apple Music 1", live=True), True, None, 0.0))["state"], "Live radio")

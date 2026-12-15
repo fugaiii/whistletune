@@ -8,7 +8,7 @@ Every program that shows something on a Discord profile needs an "application" a
 
 1. Open <https://discord.com/developers/applications> and log in with your normal Discord account.
 2. Click **New Application**.
-   - **Name:** `Whistletune`. The card itself says "Whistletune for Apple Music", and in the member list your friends see the song. You can choose another name that is yours. Don't use "Apple Music", "Spotify", "Discord" or any other product's name: Discord doesn't allow applications to pretend to be something else.
+   - **Name:** `Whistletune`. The card itself says "Whistletune for Apple Music", and in the member list your friends see the artist. You can choose another name that is yours. Don't use "Apple Music", "Spotify", "Discord" or any other product's name: Discord doesn't allow applications to pretend to be something else.
    - Accept Discord's developer terms. They are an agreement between you and Discord, so do read them.
 3. On the **General Information** page, fill in:
 

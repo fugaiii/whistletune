@@ -32,7 +32,7 @@ Only two programs with the same port get in each other's way. Then `whistletune 
 
 ## Can the card just say "Listening to Apple Music"?
 
-No. Discord doesn't allow an app to appear under another product's name, and Apple doesn't allow its name as the name of somebody else's app. "Whistletune for Apple Music" is fine, so that's what the card says. In the member list, your friends see the song.
+No. Discord doesn't allow an app to appear under another product's name, and Apple doesn't allow its name as the name of somebody else's app. "Whistletune for Apple Music" is fine, so that's what the card says. In the member list, your friends see the artist.
 
 ## Nothing shows up on my profile
 
