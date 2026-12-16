@@ -82,17 +82,31 @@ class Card(unittest.TestCase):
         self.assertTrue(card["assets"]["small_image"].endswith("/pause.png"))
 
     def test_pause_icon_fits_the_cover(self):
-        self.assertEqual([colors.pause_shade(c) for c in ("000000", "ffffff", "808080", "cc2020", "20cc20", "2030cc", "6b7a55", "5e6256", "010000")],
+        self.assertEqual([colors.shade(c) for c in ("000000", "ffffff", "808080", "cc2020", "20cc20", "2030cc", "6b7a55", "5e6256", "010000")],
                          ["grey-l12", "grey-l27", "grey-l27", "h000-s65-l27", "h120-s65-l27", "h240-s65-l27", "h080-s20-l27", "h080-s20-l27", "grey-l12"])
         card = activity.build(State(replace(SONG, color="cc2020"), False, 1.0, 0.0))
         self.assertTrue(card["assets"]["small_image"].endswith("/assets/discord/pause/h000-s65-l27.png"))
 
-    def test_every_pause_icon_exists(self):
-        pictures = {p.stem for p in (ROOT / "assets/discord/pause").iterdir()}
-        self.assertEqual(pictures, {shade[0] for shade in colors.every_shade()})
-        for value in range(0, 1 << 24, 4999):
-            self.assertIn(colors.pause_shade(f"{value:06x}"), pictures)
-        self.assertTrue((ROOT / "assets/discord" / activity.PAUSED.rsplit("/", 1)[1]).is_file())
+    def test_every_icon_exists(self):
+        for kind in ("pause", "star"):
+            pictures = {p.stem for p in (ROOT / "assets/discord" / kind).iterdir()}
+            self.assertEqual(pictures, {shade[0] for shade in colors.every_shade()})
+            for value in range(0, 1 << 24, 4999):
+                self.assertIn(colors.shade(f"{value:06x}"), pictures)
+            self.assertTrue((ROOT / "assets/discord" / activity.icon(kind, "").rsplit("/", 1)[1]).is_file())
+
+    def test_star_on_favourites(self):
+        song = replace(SONG, color="cc2020", favourite=True)
+        playing = activity.build(State(song, True, 1.0, 0.0))["assets"]
+        self.assertTrue(playing["small_image"].endswith("/assets/discord/star/h000-s65-l27.png"))
+        self.assertEqual(playing["small_text"], "One of my favourites")
+        self.assertIn("/pause/", activity.build(State(song, False, 1.0, 0.0))["assets"]["small_image"])  # there is room for one icon
+        self.assertNotIn("small_image", activity.build(State(SONG, True, 1.0, 0.0))["assets"])
+        self.assertNotIn("assets", activity.build(State(Track("Demo", favourite=True), True, 1.0, 0.0)))
+
+    def test_only_a_clear_yes_is_a_favourite(self):
+        for value, expected in ((True, True), (False, False), (None, False), (1, False), ("true", False)):
+            self.assertIs(parse_state({"state": "playing", "title": "x", "favourite": value}, 0.0).track.favourite, expected)
 
     def test_options(self):
         card = activity.build(State(SONG, True, 1.0, 0.0), show_year=False, button=False)
@@ -111,7 +125,7 @@ class Card(unittest.TestCase):
         song = replace(SONG, art="")
         self.assertEqual(activity.build(State(song, True, 1.0, 0.0))["assets"], {"large_text": "All Hope Is Gone (Deluxe Edition) · 2008"})
         paused = activity.build(State(song, False, 1.0, 0.0))["assets"]
-        self.assertEqual(paused["large_image"], activity.PAUSED)  # Discord only shows the small picture on top of a large one
+        self.assertEqual(paused["large_image"], activity.icon("pause", ""))  # Discord only shows the small picture on top of a large one
         self.assertNotIn("small_image", paused)
 
     def test_the_member_list_shows_the_artist(self):

@@ -6,7 +6,7 @@ https://docs.discord.com/developers/events/gateway-events#activity-object
 
 import re
 
-from .colors import pause_shade
+from .colors import shade
 
 # The card's title: "Listening to Whistletune for Apple Music". Our own name has to come first. "Apple Music" alone
 # would mean pretending to be Apple's app; Apple allows its name after words like "for" (see docs/rules.md).
@@ -16,7 +16,11 @@ SHOW_ARTIST, SHOW_SONG = 1, 2  # status_display_type: what the member list shows
 MAX_TEXT = 128
 MAX_URL = 512
 PICTURES = "https://raw.githubusercontent.com/fugaiii/whistletune/main/assets/discord/"
-PAUSED = PICTURES + "pause.png"
+
+
+def icon(kind, color):
+    """The small picture on the cover's corner, "pause" or "star", in a shade that fits the cover."""
+    return f"{PICTURES}{kind}/{shade(color)}.png" if color else f"{PICTURES}{kind}.png"
 
 
 def fit(value):
@@ -62,13 +66,14 @@ def build(state, *, show_album=True, show_year=True, button=True):
         if state.position is not None and track.duration:
             start = state.at - state.position
             activity["timestamps"] = {"start": round(start * 1000), "end": round((start + track.duration) * 1000)}
+        if track.favourite and track.art:
+            assets["small_image"], assets["small_text"] = icon("star", track.color), "One of my favourites"
     else:
         # Discord has no "paused". Without times, or with an empty field, it counts the time since the card appeared.
         # A listening that has ended stands still, so we say that it ended at the moment of the pause.
         start = state.at - max(state.position, 1)
         activity["timestamps"] = {"start": round(start * 1000), "end": round(state.at * 1000)}
-        icon = f"{PICTURES}pause/{pause_shade(track.color)}.png" if track.color else PAUSED
-        assets["small_image" if track.art else "large_image"] = icon
+        assets["small_image" if track.art else "large_image"] = icon("pause", track.color)
         paused = f"Paused at {clock(state.position)}"
         if track.art:
             assets["small_text"] = f"{paused} / {clock(track.duration)}" if track.duration else paused

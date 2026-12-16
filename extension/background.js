@@ -1,6 +1,6 @@
 if (typeof importScripts === "function") importScripts("program.js"); // Chromium; Firefox loads it from the manifest
 
-const FIELDS = ["state", "title", "artist", "album", "released", "art", "color", "url", "position", "duration", "live"];
+const FIELDS = ["state", "title", "artist", "album", "released", "art", "color", "url", "position", "duration", "live", "favourite"];
 
 chrome.runtime.onMessage.addListener((message, sender, answer) => {
   if (sender.id !== chrome.runtime.id || !sender.tab || sender.tab.incognito || !message?.song) return false;

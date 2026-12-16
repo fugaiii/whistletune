@@ -14,11 +14,13 @@ const SULFUR = {
   },
 };
 
-function page({ kit = null, metadata = null, audio = [], pixel = null } = {}) {
+function page({ kit = null, metadata = null, audio = [], pixel = null, button = null } = {}) {
   const sent = [];
   const timers = [];
   const clock = { now: 1_000_000 };
-  const window = { postMessage: (message, origin) => sent.push({ ...message.song, origin, kind: message.kind }), addEventListener() {} };
+  const messages = [];
+  const window = { postMessage: (message, origin) => message.song && sent.push({ ...message.song, origin, kind: message.kind }),
+    addEventListener: (name, handler) => name === "message" && messages.push(handler) };
   if (kit) {
     kit.handlers = {};
     kit.addEventListener = (name, handler) => (kit.handlers[name] = handler);
@@ -33,16 +35,17 @@ function page({ kit = null, metadata = null, audio = [], pixel = null } = {}) {
   vm.runInNewContext(read("page.js"), {
     Image,
     window, location: { origin: "https://music.apple.com" }, navigator: { mediaSession: { metadata } }, HTMLMediaElement: class {},
-    document: { createElement: () => canvas, querySelectorAll: () => audio, addEventListener() {} }, setInterval: (f) => timers.push(f), Date: { now: () => clock.now },
+    document: { createElement: () => canvas, querySelector: () => button, querySelectorAll: () => audio, addEventListener() {} }, setInterval: (f) => timers.push(f), Date: { now: () => clock.now },
   });
-  return { sent, pictures, wait: (seconds) => { for (let i = 0; i < seconds; i++) { clock.now += 1000; timers.forEach((f) => f()); } } };
+  const star = (on) => messages.forEach((f) => f({ source: window, origin: "https://music.apple.com", data: { kind: "whistletune-star", on } }));
+  return { sent, pictures, star, wait: (seconds) => { for (let i = 0; i < seconds; i++) { clock.now += 1000; timers.forEach((f) => f()); } } };
 }
 
 test("a playing song is read exactly", () => {
   const { sent } = page({ kit: { nowPlayingItem: SULFUR, playbackState: 2, currentPlaybackTime: 8, currentPlaybackDuration: 277.8 } });
   assert.deepEqual(sent, [{
     kind: "whistletune", origin: "https://music.apple.com", state: "playing", title: "Sulfur", artist: "Slipknot", album: "All Hope Is Gone",
-    released: "2008-07-07", art: "https://is1-ssl.mzstatic.com/a/1024x1024bb.jpg", color: "1a0404", url: SULFUR.attributes.url, position: 8, duration: 277.8, live: false,
+    released: "2008-07-07", art: "https://is1-ssl.mzstatic.com/a/1024x1024bb.jpg", color: "1a0404", url: SULFUR.attributes.url, position: 8, duration: 277.8, live: false, favourite: false,
   }]);
 });
 
@@ -117,4 +120,46 @@ test("the two manifests only differ where the browsers do", () => {
   assert.deepEqual(firefox.permissions, ["storage"]);
   assert.deepEqual(firefox.host_permissions, ["https://music.apple.com/*", "http://127.0.0.1/*"]);
   assert.deepEqual(browser_specific_settings.gecko.data_collection_permissions.required, ["websiteContent"]);
+});
+
+test("the star: only asked for when it's on, only for favourites, and it follows a click", async () => {
+  const song = (id) => ({ id, attributes: { ...SULFUR.attributes, name: `Song ${id}`, playParams: { id } } });
+  const asked = [];
+  const kit = {
+    nowPlayingItem: song("1"), playbackState: 2, currentPlaybackTime: 8, currentPlaybackDuration: 277.8, isAuthorized: true,
+    api: { music: async (path) => {
+      asked.push(path);
+      if (path.endsWith("/2")) throw new Error("404"); // never rated
+      return { data: { data: [{ attributes: { value: path.endsWith("/3") ? -1 : 1 } }] } };
+    } },
+  };
+  const button = { on: false, classList: { contains: () => button.on } };
+  const { sent, star, wait } = page({ kit, button });
+  const settle = () => new Promise((done) => setImmediate(done));
+  const play = async (id) => { kit.nowPlayingItem = song(id); kit.handlers.nowPlayingItemDidChange(); await settle(); };
+  await settle();
+  assert.deepEqual([asked.length, sent.at(-1).favourite], [0, false]);
+  star(true);
+  await settle();
+  wait(20);
+  assert.deepEqual([asked, sent.at(-1).favourite], [["/v1/me/ratings/songs/1"], true]);
+  button.on = true; // the mouse was over the player bar
+  wait(1);
+  assert.equal(sent.at(-1).favourite, true);
+  button.on = false; // clicked
+  wait(1);
+  assert.equal(sent.at(-1).favourite, false);
+  for (const [id, expected] of [["2", false], ["3", false], ["i.abc", true]]) {
+    await play(id);
+    assert.equal(sent.at(-1).favourite, expected, id);
+  }
+  assert.equal(asked.at(-1), "/v1/me/ratings/library-songs/i.abc");
+  const before = asked.length;
+  star(false);
+  await play("1");
+  assert.deepEqual([asked.length, sent.at(-1).favourite], [before, false]);
+  kit.isAuthorized = false;
+  star(true);
+  await settle();
+  assert.equal(asked.length, before);
 });

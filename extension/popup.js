@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
-const toggle = document.querySelector("[role=switch]");
+const toggle = document.querySelector("#sharing [role=switch]");
+const star = document.querySelector("#star [role=switch]");
 const SITE = { origins: ["https://music.apple.com/*", "http://127.0.0.1/*"] };
 
 function say(status, { good = false, song = "", help = [] } = {}) {
@@ -14,7 +15,7 @@ function say(status, { good = false, song = "", help = [] } = {}) {
 const command = (textContent) => ({ textContent });
 
 function show(answer) {
-  $("sharing").hidden = !answer.ready;
+  $("sharing").hidden = $("star").hidden = !answer.ready;
   toggle.checked = answer.sharing;
   if (!answer.ready) return say("Almost there", { help: ["Open a terminal and run ", command("whistletune setup")] });
   if (!answer.sharing) return say("Sharing is off");
@@ -29,13 +30,13 @@ async function refresh() {
   const allowed = await chrome.permissions.contains(SITE);
   $("access").hidden = allowed;
   if (!allowed) {
-    $("sharing").hidden = true;
+    $("sharing").hidden = $("star").hidden = true;
     return say("Your browser hasn't allowed this yet", { help: ["Whistletune needs to see which song plays on music.apple.com."] });
   }
   try {
     show(await program("status"));
   } catch {
-    $("sharing").hidden = true;
+    $("sharing").hidden = $("star").hidden = true;
     say("The Whistletune program isn't running", { help: ["Start it with ", command("whistletune restart"), ", or see Help to install it."] });
   }
 }
@@ -47,6 +48,8 @@ toggle.addEventListener("change", async () => {
     refresh();
   }
 });
+
+star.addEventListener("change", () => chrome.storage.local.set({ star: star.checked }));
 
 $("access").addEventListener("click", async () => {
   await chrome.permissions.request(SITE);
@@ -60,6 +63,9 @@ $("port").addEventListener("change", async () => {
   refresh();
 });
 
-chrome.storage.local.get("port").then(({ port }) => ($("port").value = port ?? DEFAULT_PORT));
+chrome.storage.local.get(["port", "star"]).then((saved) => {
+  $("port").value = saved.port ?? DEFAULT_PORT;
+  star.checked = saved.star === true;
+});
 refresh();
 setInterval(refresh, 2000);

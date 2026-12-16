@@ -1,5 +1,5 @@
 // Runs inside music.apple.com and reads what its player (MusicKit) is playing.
-// It only reads: it never controls the player and never touches your Apple account.
+// It only reads: it never controls the player and never changes anything in your Apple account.
 (() => {
   const KIND = "whistletune";
   const PLAYING = new Set([1, 2, 6, 8, 9]); // loading, playing, seeking, waiting, stalled: the song is "on"
@@ -58,6 +58,44 @@
     return colors.get(url);
   }
 
+  // Is this song one of your favourites? Only looked up if you turned the star on in the popup.
+  // Apple's own star in the player bar isn't enough: the page only fills it in once the mouse has been over it.
+  let starOn = false;
+  const favourite = { id: null, value: false, button: null, since: 0 };
+
+  async function askApple(kit, id) {
+    const kind = /^\d+$/.test(id) ? "songs" : "library-songs";
+    const answer = await kit.api.music(`/v1/me/ratings/${kind}/${encodeURIComponent(id)}`);
+    if (favourite.id !== id || !starOn) return; // already another song
+    favourite.value = answer?.data?.data?.[0]?.attributes?.value === 1;
+    report();
+  }
+
+  function isFavourite(kit, item) {
+    const id = item.attributes.playParams?.catalogId ?? item.id;
+    if (!starOn || !kit.isAuthorized || typeof id !== "string" || !id) {
+      favourite.id = null;
+      return false;
+    }
+    const button = document.querySelector('[data-testid="player-bar"] [data-testid="favorite-button"]')?.classList.contains("is-favorited") ?? null;
+    if (favourite.id !== id) {
+      Object.assign(favourite, { id, value: false, button, since: Date.now() });
+      askApple(kit, id).catch(() => {}); // no rating, or no answer: no star
+    } else if (button !== favourite.button) {
+      // You clicked the star. Right after a song change, it's only the page catching up.
+      if (button !== null && favourite.button !== null && Date.now() - favourite.since > 3000) favourite.value = button;
+      favourite.button = button;
+    }
+    return favourite.value;
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.source !== window || event.origin !== location.origin || event.data?.kind !== "whistletune-star") return;
+    starOn = event.data.on === true;
+    favourite.id = null;
+    report();
+  });
+
   function fromPlayer(kit) {
     const item = kit.nowPlayingItem;
     const about = item?.attributes;
@@ -77,6 +115,7 @@
       position: live ? null : number(kit.currentPlaybackTime),
       duration: live ? null : number(kit.currentPlaybackDuration) || number(about.durationInMillis / 1000),
       live,
+      favourite: !live && isFavourite(kit, item),
     };
   }
 
@@ -109,7 +148,7 @@
     const kit = player();
     const now = kit ? fromPlayer(kit) : fromBrowser();
     const wait = now.state === "playing" ? REPEAT_PLAYING : REPEAT_PAUSED;
-    const changed = ["state", "title", "artist", "album", "duration"].some((key) => now[key] !== last[key]);
+    const changed = ["state", "title", "artist", "album", "duration", "favourite"].some((key) => now[key] !== last[key]);
     if (!changed && !force && (now.state === "stopped" || Date.now() - lastSent < wait)) return;
     last = now;
     lastSent = Date.now();
@@ -129,6 +168,7 @@
   // Jumping to another place in the song
   document.addEventListener("seeked", (event) => event.target instanceof HTMLMediaElement && last.state !== "stopped" && report(true), true);
   window.addEventListener("pageshow", (event) => event.persisted && report(true));
+  window.postMessage({ kind: "whistletune-hello" }, location.origin); // asks content.js whether the star is on
   setInterval(tick, 1000);
   tick();
 })();

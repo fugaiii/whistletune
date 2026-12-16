@@ -19,6 +19,7 @@ class Track:
     duration: float | None = None  # seconds; None = unknown or live
     live: bool = False
     color: str = ""  # the cover's average colour, "rrggbb"
+    favourite: bool = False
 
     @property
     def key(self):
@@ -103,5 +104,6 @@ def parse_state(data, now):
         duration=duration,
         live=live,
         color=hex_color(data.get("color")),
+        favourite=data.get("favourite") is True,
     )
     return State(track, data["state"] == "playing", position, now)

@@ -45,6 +45,12 @@ No. Discord doesn't allow an app to appear under another product's name, and App
 
 Nobody sees the buttons on their own profile. Your friends do.
 
+## Show a star on my favourites
+
+Click the extension's button and turn on **Star on favourites**. While one of your favourite songs plays, a small star sits on the corner of the cover. You need the extension, and you have to be signed in on music.apple.com.
+
+It's off at first, because everyone who can see your activity sees the star too. Discord has room for one small icon, so when you pause, the pause icon takes its place. Songs without a cover can't have a star.
+
 ## The progress bar is wrong or missing
 
 Without the extension, the browser reports a wrong position for Apple Music, so Whistletune counts from the moment the song changed. If it didn't see the song start, it shows no bar. Install the extension for the exact position.

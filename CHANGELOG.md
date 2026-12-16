@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- New: a small star on the cover while one of your favourite songs plays. It's off at first: click the extension's button and turn on **Star on favourites**. Update both the program and the extension for it.
+
 ## 0.1.4
 
 - The member list now shows the artist, like "Listening to Nirvana". Before, it showed the song. The card on your profile stays the same.

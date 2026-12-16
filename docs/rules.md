@@ -8,7 +8,7 @@ Where possible, a test (`tests/test_rules.py`) checks the rule on every change.
 
 | Rule | What Whistletune does |
 |---|---|
-| 1, 2: Only change something or start something with clear permission | Sharing is **off** after installing. `setup` first explains what others will see, then asks. Pressing Enter means no |
+| 1, 2: Only change something or start something with clear permission | Sharing is **off** after installing. `setup` first explains what others will see, then asks. Pressing Enter means no. The star on favourites has its own switch, also off at first |
 | 3: Don't get around privacy, safety or security features | It only hands the song to the Discord app. Discord's own settings ("Activity Privacy", "Invisible") decide whether anybody sees it |
 | 4: Never ask for passwords or tokens | It needs neither, and there is no field to enter one |
 | 5, 6, 7: No unwanted messages, no advertising | It can't send messages. The card only links to the song that is playing, never to Whistletune or anything else |
@@ -28,7 +28,7 @@ Where possible, a test (`tests/test_rules.py`) checks the rule on every change.
 | 1(b): Honest information about the application | The [guide](discord-app.md) has an honest name and description to copy |
 | 2(b): Only use the interfaces as documented | One documented command (`SET_ACTIVITY`) with documented fields. Discord's app isn't changed, and modified versions of it aren't supported |
 | 2(d): Credentials, including the Application ID, may not be embedded in open-source projects | There is none in the code, the releases or the history. Everybody uses their own, saved in a file only they can read |
-| 4: Respect other people's rights | Links go to the song on Apple Music. The cover is Apple's own, used only to show which song it is, and always links to that song. No Apple or Discord logos |
+| 4: Respect other people's rights | Links go to the song on Apple Music. The cover is Apple's own, used only to show which song it is, and always links to that song. No Apple or Discord logos; the star is a plain star we drew ourselves |
 | 5(a): A privacy policy that is easy to find | [PRIVACY.md](../PRIVACY.md), linked in the README and the extension, and entered in the Developer Portal |
 | 5(b), (c): Keep and protect data | Nothing from Discord is kept, so there is nothing to lose |
 | 8(c): Don't suggest that Discord supports this | "Not affiliated with Discord" in the README and the extension |
