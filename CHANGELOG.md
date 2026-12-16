@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.5
+## 0.1.6
 
 - New: a small star on the cover while one of your favourite songs plays. It's off at first: click the extension's button and turn on **Star on favourites**. Update both the program and the extension for it.
 

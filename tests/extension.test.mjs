@@ -126,10 +126,11 @@ test("the star: only asked for when it's on, only for favourites, and it follows
   const song = (id) => ({ id, attributes: { ...SULFUR.attributes, name: `Song ${id}`, playParams: { id } } });
   const asked = [];
   const kit = {
-    nowPlayingItem: song("1"), playbackState: 2, currentPlaybackTime: 8, currentPlaybackDuration: 277.8, isAuthorized: true,
+    nowPlayingItem: song("1"), playbackState: 2, currentPlaybackTime: 8, currentPlaybackDuration: 277.8,
     api: { music: async (path) => {
       asked.push(path);
       if (path.endsWith("/2")) throw new Error("404"); // never rated
+      if (path.endsWith("/4")) return {}; // not signed in
       return { data: { data: [{ attributes: { value: path.endsWith("/3") ? -1 : 1 } }] } };
     } },
   };
@@ -149,7 +150,7 @@ test("the star: only asked for when it's on, only for favourites, and it follows
   button.on = false; // clicked
   wait(1);
   assert.equal(sent.at(-1).favourite, false);
-  for (const [id, expected] of [["2", false], ["3", false], ["i.abc", true]]) {
+  for (const [id, expected] of [["2", false], ["3", false], ["4", false], ["i.abc", true]]) {
     await play(id);
     assert.equal(sent.at(-1).favourite, expected, id);
   }
@@ -158,8 +159,4 @@ test("the star: only asked for when it's on, only for favourites, and it follows
   star(false);
   await play("1");
   assert.deepEqual([asked.length, sent.at(-1).favourite], [before, false]);
-  kit.isAuthorized = false;
-  star(true);
-  await settle();
-  assert.equal(asked.length, before);
 });

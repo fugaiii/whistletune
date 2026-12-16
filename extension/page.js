@@ -73,14 +73,14 @@
 
   function isFavourite(kit, item) {
     const id = item.attributes.playParams?.catalogId ?? item.id;
-    if (!starOn || !kit.isAuthorized || typeof id !== "string" || !id) {
+    if (!starOn || typeof id !== "string" || !id) {
       favourite.id = null;
       return false;
     }
     const button = document.querySelector('[data-testid="player-bar"] [data-testid="favorite-button"]')?.classList.contains("is-favorited") ?? null;
     if (favourite.id !== id) {
       Object.assign(favourite, { id, value: false, button, since: Date.now() });
-      askApple(kit, id).catch(() => {}); // no rating, or no answer: no star
+      askApple(kit, id).catch(() => {}); // no rating, no answer or not signed in: no star
     } else if (button !== favourite.button) {
       // You clicked the star. Right after a song change, it's only the page catching up.
       if (button !== null && favourite.button !== null && Date.now() - favourite.since > 3000) favourite.value = button;
